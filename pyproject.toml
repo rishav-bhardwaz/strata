@@ -1,0 +1,64 @@
+[project]
+name = "strata"
+version = "0.1.0"
+description = "Contract-first, engine-agnostic data warehouse toolkit: versioned data contracts, a producer SDK, idempotent landing-to-raw loading and a dbt medallion layer."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Rishav Bhardwaz" }]
+dependencies = [
+    "pydantic>=2.8",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.1"]
+postgres = ["psycopg[binary]>=3.2"]
+s3 = ["boto3>=1.34"]
+dbt = ["dbt-core>=1.9,<1.11", "dbt-duckdb>=1.9", "dbt-postgres>=1.9"]
+
+[project.scripts]
+strata = "strata.cli:app"
+
+# Built-ins are discovered through the same entry points a third-party
+# plugin would use, so there is exactly one discovery path. See docs/EXTENDING.md.
+[project.entry-points."strata.contracts"]
+jobs = "strata.contracts.jobs:CONTRACTS"
+ops = "strata.contracts.ops:CONTRACTS"
+
+[project.entry-points."strata.engines"]
+duckdb = "strata.engine.duckdb:DuckDBAdapter"
+postgresql = "strata.engine.postgres:PostgresAdapter"
+
+[project.entry-points."strata.storage"]
+file = "strata.storage.local:LocalStorage"
+s3 = "strata.storage.s3:S3Storage"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/strata"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PT", "C4"]
+ignore = ["RUF012"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
