@@ -43,7 +43,9 @@ def test_adds_nullable_columns(warehouse):
     assert "note" in warehouse.existing_columns("raw", "test__evo_v1")
 
 
-@pytest.mark.parametrize(("contract", "message"), [(V1Required, "required"), (V1Retyped, "but the contract says")])
+@pytest.mark.parametrize(
+    ("contract", "message"), [(V1Required, "required"), (V1Retyped, "but the contract says")]
+)
 def test_refuses_unsafe_evolution(warehouse, contract, message):
     apply_plan(warehouse, plan_table(warehouse, "raw", V1))
     with pytest.raises(SchemaEvolutionError, match=message):

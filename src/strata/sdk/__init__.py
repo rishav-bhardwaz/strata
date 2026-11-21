@@ -1,6 +1,6 @@
 """The producer SDK - everything a producer such as `trawl` needs.
 
-    from strata.sdk import LandingSink, Producer, Publisher, KeyIndexReader
+from strata.sdk import LandingSink, Producer, Publisher, KeyIndexReader
 """
 
 from strata.sdk.envelope import Batch, Producer

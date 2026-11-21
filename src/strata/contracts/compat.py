@@ -152,7 +152,9 @@ def diff(old: ContractSnapshot, new: ContractSnapshot) -> CompatReport:
     for name, after in new.columns.items():
         if name in old.columns:
             continue
-        kind = ChangeKind.FIELD_ADDED_NULLABLE if after.nullable else ChangeKind.FIELD_ADDED_REQUIRED
+        kind = (
+            ChangeKind.FIELD_ADDED_NULLABLE if after.nullable else ChangeKind.FIELD_ADDED_REQUIRED
+        )
         changes.append(Change(kind, name, after.type.value))
 
     return CompatReport(old=old, new=new, changes=tuple(changes))

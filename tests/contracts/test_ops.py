@@ -47,5 +47,13 @@ def test_inconsistent_outcomes_are_rejected(overrides):
 
 
 def test_blocked_with_reason_is_fine():
-    assert outcome(status="BLOCKED", blocked_reason="HTTP 403", listings_found=0,
-                   listings_new=0, listings_known=0).status == "BLOCKED"
+    assert (
+        outcome(
+            status="BLOCKED",
+            blocked_reason="HTTP 403",
+            listings_found=0,
+            listings_new=0,
+            listings_known=0,
+        ).status
+        == "BLOCKED"
+    )

@@ -55,9 +55,7 @@ class ContractRegistry:
         if version is None:
             return versions[max(versions)]
         if version not in versions:
-            raise UnknownContractError(
-                f"'{name}' has no v{version} (known: {sorted(versions)})"
-            )
+            raise UnknownContractError(f"'{name}' has no v{version} (known: {sorted(versions)})")
         return versions[version]
 
     def resolve(self, qualified: str) -> ContractType:

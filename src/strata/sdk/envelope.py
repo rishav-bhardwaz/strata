@@ -76,7 +76,8 @@ class Batch:
             "produced_at": self.produced_at.isoformat(),
             "record_count": len(self.records),
             "records": [
-                {"hash": h, "data": r} for h, r in zip(self.record_hashes, self.records, strict=True)
+                {"hash": h, "data": r}
+                for h, r in zip(self.record_hashes, self.records, strict=True)
             ],
         }
         raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()

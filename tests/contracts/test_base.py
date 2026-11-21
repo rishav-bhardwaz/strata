@@ -12,7 +12,11 @@ NOW = dt.datetime(2026, 12, 1, tzinfo=dt.UTC)
 
 class Widget(Contract):
     spec = ContractSpec(
-        name="test.widget", version=2, key=("widget_id",), event_time="seen_at", volatile=("seen_at",)
+        name="test.widget",
+        version=2,
+        key=("widget_id",),
+        event_time="seen_at",
+        volatile=("seen_at",),
     )
     widget_id: str
     colour: str | None = None

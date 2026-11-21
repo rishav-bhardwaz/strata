@@ -1,7 +1,7 @@
 """Warehouse engines, resolved from a URL scheme through the plugin registry.
 
-    connect("duckdb:///path/warehouse.duckdb")
-    connect("postgresql://user:pass@host/db")
+connect("duckdb:///path/warehouse.duckdb")
+connect("postgresql://user:pass@host/db")
 """
 
 from __future__ import annotations

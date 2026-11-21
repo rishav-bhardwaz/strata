@@ -20,7 +20,7 @@ def test_from_url_variants(tmp_path):
 
 def test_existing_columns_reports_types(db):
     db.create_schema("raw")
-    db.execute('CREATE TABLE raw.t (id VARCHAR, n BIGINT, ts TIMESTAMPTZ)')
+    db.execute("CREATE TABLE raw.t (id VARCHAR, n BIGINT, ts TIMESTAMPTZ)")
     assert db.existing_columns("raw", "t") == {
         "id": "VARCHAR",
         "n": "BIGINT",

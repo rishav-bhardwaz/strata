@@ -1,8 +1,8 @@
 """Storage backends, resolved from a URI.
 
-    file:///abs/path  or  /abs/path   -> LocalStorage
-    s3://bucket/prefix                -> S3Storage
-    <scheme>://...                    -> any `strata.storage` plugin named <scheme>
+file:///abs/path  or  /abs/path   -> LocalStorage
+s3://bucket/prefix                -> S3Storage
+<scheme>://...                    -> any `strata.storage` plugin named <scheme>
 """
 
 from __future__ import annotations

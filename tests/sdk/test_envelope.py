@@ -40,9 +40,7 @@ def test_id_changes_with_identity(overrides):
 
 
 def test_partition_order_does_not_matter():
-    assert (
-        batch(partition={"unit_id": "u1", "run_id": "r1"}).batch_id == batch().batch_id
-    )
+    assert batch(partition={"unit_id": "u1", "run_id": "r1"}).batch_id == batch().batch_id
 
 
 def test_round_trip():
