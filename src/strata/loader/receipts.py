@@ -62,7 +62,9 @@ class ReceiptStore:
     def exists(self, batch_id: str) -> bool:
         self.ensure()
         p = self.adapter.dialect.param
-        return bool(self.adapter.query(f"SELECT 1 FROM {self.table} WHERE batch_id = {p}", (batch_id,)))
+        return bool(
+            self.adapter.query(f"SELECT 1 FROM {self.table} WHERE batch_id = {p}", (batch_id,))
+        )
 
     def known_object_uris(self) -> set[str]:
         self.ensure()

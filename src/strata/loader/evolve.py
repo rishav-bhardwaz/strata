@@ -56,7 +56,9 @@ def plan_table(adapter: WarehouseAdapter, schema: str, contract: type[Contract])
         if c.name in existing and not adapter.dialect.matches(c.type, existing[c.name])
     ]
     missing = tuple(c for c in desired if c.name not in existing)
-    problems += [f"'{c.name}' is required and cannot be added later" for c in missing if not c.nullable]
+    problems += [
+        f"'{c.name}' is required and cannot be added later" for c in missing if not c.nullable
+    ]
     if problems:
         raise SchemaEvolutionError(
             f"{schema}.{table} cannot follow {contract.spec.qualified}: " + "; ".join(problems)
