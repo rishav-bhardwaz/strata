@@ -131,4 +131,3 @@ def test_custom_contracts_work_end_to_end(warehouse):
     Publisher(sink, PRODUCER).publish(Ping, [{"id": "x"}], partition={})
     Loader(warehouse, registry=ContractRegistry([Ping])).load_batch(sink.batches[0])
     assert warehouse.scalar("SELECT id FROM raw.test__ping_v1") == "x"
-
