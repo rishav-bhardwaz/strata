@@ -97,7 +97,7 @@ class Loader:
         clock: Callable[[], dt.datetime] = _utcnow,
     ) -> None:
         self.adapter = adapter
-        self.registry = registry or default_registry()
+        self.registry = registry if registry is not None else default_registry()
         self.raw_schema = raw_schema
         self.receipts = ReceiptStore(adapter, meta_schema)
         self.clock = clock
