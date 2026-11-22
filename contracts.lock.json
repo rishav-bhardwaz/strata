@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "contracts": {
+    "jobs.posting@v1": {
+      "name": "jobs.posting",
+      "version": 1,
+      "key": [
+        "job_key"
+      ],
+      "event_time": "scraped_at",
+      "columns": {
+        "job_key": {
+          "type": "string",
+          "nullable": false
+        },
+        "source": {
+          "type": "string",
+          "nullable": false
+        },
+        "source_family": {
+          "type": "string",
+          "nullable": false
+        },
+        "external_id": {
+          "type": "string",
+          "nullable": true
+        },
+        "url": {
+          "type": "string",
+          "nullable": false
+        },
+        "apply_url": {
+          "type": "string",
+          "nullable": true
+        },
+        "title": {
+          "type": "string",
+          "nullable": false
+        },
+        "company": {
+          "type": "string",
+          "nullable": true
+        },
+        "company_domain": {
+          "type": "string",
+          "nullable": true
+        },
+        "locations": {
+          "type": "string_list",
+          "nullable": false
+        },
+        "country": {
+          "type": "string",
+          "nullable": true
+        },
+        "work_mode": {
+          "type": "string",
+          "nullable": true
+        },
+        "employment_type": {
+          "type": "string",
+          "nullable": true
+        },
+        "experience_min_years": {
+          "type": "float",
+          "nullable": true
+        },
+        "experience_max_years": {
+          "type": "float",
+          "nullable": true
+        },
+        "salary_min": {
+          "type": "float",
+          "nullable": true
+        },
+        "salary_max": {
+          "type": "float",
+          "nullable": true
+        },
+        "salary_currency": {
+          "type": "string",
+          "nullable": true
+        },
+        "salary_period": {
+          "type": "string",
+          "nullable": true
+        },
+        "salary_text": {
+          "type": "string",
+          "nullable": true
+        },
+        "description": {
+          "type": "string",
+          "nullable": true
+        },
+        "skills": {
+          "type": "string_list",
+          "nullable": false
+        },
+        "posted_at": {
+          "type": "date",
+          "nullable": true
+        },
+        "scraped_at": {
+          "type": "timestamp",
+          "nullable": false
+        },
+        "run_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "unit_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "search_term": {
+          "type": "string",
+          "nullable": true
+        },
+        "search_location": {
+          "type": "string",
+          "nullable": true
+        },
+        "attributes": {
+          "type": "json",
+          "nullable": false
+        }
+      }
+    },
+    "jobs.sighting@v1": {
+      "name": "jobs.sighting",
+      "version": 1,
+      "key": [
+        "job_key",
+        "run_id"
+      ],
+      "event_time": "seen_at",
+      "columns": {
+        "job_key": {
+          "type": "string",
+          "nullable": false
+        },
+        "source": {
+          "type": "string",
+          "nullable": false
+        },
+        "run_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "unit_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "seen_at": {
+          "type": "timestamp",
+          "nullable": false
+        }
+      }
+    },
+    "ops.unit_outcome@v1": {
+      "name": "ops.unit_outcome",
+      "version": 1,
+      "key": [
+        "run_id",
+        "unit_id"
+      ],
+      "event_time": "finished_at",
+      "columns": {
+        "run_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "unit_id": {
+          "type": "string",
+          "nullable": false
+        },
+        "producer": {
+          "type": "string",
+          "nullable": false
+        },
+        "producer_version": {
+          "type": "string",
+          "nullable": false
+        },
+        "source": {
+          "type": "string",
+          "nullable": false
+        },
+        "kind": {
+          "type": "string",
+          "nullable": false
+        },
+        "label": {
+          "type": "string",
+          "nullable": false
+        },
+        "status": {
+          "type": "string",
+          "nullable": false
+        },
+        "stop_reason": {
+          "type": "string",
+          "nullable": true
+        },
+        "pages_fetched": {
+          "type": "integer",
+          "nullable": false
+        },
+        "requests_made": {
+          "type": "integer",
+          "nullable": false
+        },
+        "listings_found": {
+          "type": "integer",
+          "nullable": false
+        },
+        "listings_new": {
+          "type": "integer",
+          "nullable": false
+        },
+        "listings_known": {
+          "type": "integer",
+          "nullable": false
+        },
+        "details_fetched": {
+          "type": "integer",
+          "nullable": false
+        },
+        "http_429_count": {
+          "type": "integer",
+          "nullable": false
+        },
+        "blocked_reason": {
+          "type": "string",
+          "nullable": true
+        },
+        "error": {
+          "type": "string",
+          "nullable": true
+        },
+        "started_at": {
+          "type": "timestamp",
+          "nullable": false
+        },
+        "finished_at": {
+          "type": "timestamp",
+          "nullable": false
+        },
+        "duration_ms": {
+          "type": "integer",
+          "nullable": false
+        }
+      }
+    }
+  }
+}
