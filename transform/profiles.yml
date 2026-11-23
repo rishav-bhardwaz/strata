@@ -1,0 +1,18 @@
+# Both targets read connection details from the environment, so the same
+# project runs on a laptop (DuckDB file) and against Postgres in CI or cloud.
+strata:
+  target: "{{ env_var('STRATA_DBT_TARGET', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('STRATA_DUCKDB_PATH', 'warehouse.duckdb') }}"
+      threads: 4
+    postgres:
+      type: postgres
+      host: "{{ env_var('STRATA_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('STRATA_PG_PORT', '5432') | int }}"
+      user: "{{ env_var('STRATA_PG_USER', 'strata') }}"
+      password: "{{ env_var('STRATA_PG_PASSWORD', '') }}"
+      dbname: "{{ env_var('STRATA_PG_DATABASE', 'strata') }}"
+      schema: public
+      threads: 4

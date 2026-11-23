@@ -1,0 +1,30 @@
+name: strata
+version: "0.1.0"
+config-version: 2
+profile: strata
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+# Medallion layers. Raw is owned by the Python loader (append-only, one table
+# per contract version); dbt owns everything above it.
+models:
+  strata:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+vars:
+  # A posting counts as active if it was seen this recently before the newest sighting.
+  active_window_days: 14
+  # Source health compares a run against this many previous runs.
+  health_baseline_runs: 8
+  health_min_baseline_runs: 3

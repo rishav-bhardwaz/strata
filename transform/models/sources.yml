@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Append-only tables written by the strata loader, one per contract version.
+    schema: raw
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: { count: 1, period: day }
+      error_after: { count: 3, period: day }
+    tables:
+      - name: jobs__posting_v1
+        description: "Contract jobs.posting@v1 - full listings, one row per (batch, record)."
+      - name: jobs__sighting_v1
+        description: "Contract jobs.sighting@v1 - known listings seen again."
+      - name: ops__unit_outcome_v1
+        description: "Contract ops.unit_outcome@v1 - producer work-unit outcomes."
+        loaded_at_field: _loaded_at
+
+  - name: meta
+    schema: meta
+    tables:
+      - name: batch_receipts
+        description: One row per batch the loader decided on (loaded or rejected).
