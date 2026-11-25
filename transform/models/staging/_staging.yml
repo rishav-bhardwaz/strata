@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_jobs__postings
+    description: Latest version of each listing, with its observation history.
+    columns:
+      - name: job_key
+        tests: [unique, not_null]
+      - name: source_family
+        tests:
+          - accepted_values: { values: ["board", "ats", "web"] }
+      - name: content_versions
+        description: How many distinct contents this listing has had (volatile fields excluded).
+        tests: [not_null]
+
+  - name: stg_jobs__sightings
+    description: One row per (job, run) - the basis of first/last-seen history.
+    columns:
+      - name: sighting_id
+        tests: [unique, not_null]
+      - name: job_key
+        tests: [not_null]
+
+  - name: stg_ops__unit_outcomes
+    description: Latest outcome report per producer work unit.
+    columns:
+      - name: outcome_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values: { values: ["SUCCESS", "EMPTY", "PARTIAL", "BLOCKED", "FAILED"] }
