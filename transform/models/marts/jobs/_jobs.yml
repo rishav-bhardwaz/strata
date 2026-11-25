@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: mart_jobs__postings
+    description: Deduplicated postings across sources with first/last-seen history.
+    columns:
+      - name: posting_id
+        tests: [unique, not_null]
+      - name: listing_count
+        tests: [not_null]
+      - name: is_active
+        tests: [not_null]
+
+  - name: dim_jobs__companies
+    columns:
+      - name: company_id
+        tests: [unique, not_null]
+
+  - name: fct_jobs__sightings
+    columns:
+      - name: sighting_id
+        tests: [unique, not_null]
+      - name: posting_id
+        tests:
+          - relationships: { to: ref('mart_jobs__postings'), field: posting_id }
