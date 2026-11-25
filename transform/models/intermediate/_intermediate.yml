@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_jobs__fingerprinted
+    description: Listings with cross-source posting and company fingerprints.
+    columns:
+      - name: job_key
+        tests: [unique, not_null]
+      - name: posting_id
+        tests: [not_null]
