@@ -1,0 +1,7 @@
+.venv
+.git
+.landing
+*.duckdb
+transform/target
+infra
+tests
