@@ -29,6 +29,7 @@ jobs:
       - run: uv sync --all-extras
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - run: uv run mypy src
       - run: uv run pytest
       - name: contracts must stay compatible with the lock
         run: uv run strata contracts check
