@@ -7,7 +7,20 @@ on:
 
 jobs:
   python:
+    name: lint + test (duckdb, postgres)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: strata
+          POSTGRES_PASSWORD: strata
+          POSTGRES_DB: strata
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U strata" --health-interval 5s --health-retries 10
+    env:
+      STRATA_TEST_POSTGRES_URL: postgresql://strata:strata@localhost:5432/strata
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
@@ -17,4 +30,50 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
-      - run: uv run strata contracts check
+      - name: contracts must stay compatible with the lock
+        run: uv run strata contracts check
+
+  dbt:
+    name: dbt build on ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [duckdb, postgres]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: strata
+          POSTGRES_PASSWORD: strata
+          POSTGRES_DB: strata
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U strata" --health-interval 5s --health-retries 10
+    env:
+      STRATA_DBT_TARGET: ${{ matrix.target }}
+      STRATA_PG_PASSWORD: strata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.12"
+      - run: uv sync --all-extras
+      - run: uv run python scripts/demo.py --landing .landing
+      - name: load the demo
+        run: |
+          if [ "${{ matrix.target }}" = postgres ]; then
+            WAREHOUSE=postgresql://strata:strata@localhost:5432/strata
+          else
+            WAREHOUSE=duckdb:///$PWD/warehouse.duckdb
+          fi
+          uv run strata sync -w "$WAREHOUSE" -l "file://$PWD/.landing"
+      - run: cd transform && STRATA_DUCKDB_PATH=$GITHUB_WORKSPACE/warehouse.duckdb uv run dbt build --profiles-dir .
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -recursive -check infra/terraform
+      - run: terraform init -backend=false && terraform validate
+        working-directory: infra/terraform/envs/dev
