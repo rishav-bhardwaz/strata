@@ -6,7 +6,7 @@ from typing import Any, Self
 from urllib.parse import urlparse
 
 from strata.engine.base import WarehouseAdapter
-from strata.engine.dialect import DUCKDB, Dialect
+from strata.engine.dialect import DUCKDB
 from strata.errors import EngineError
 
 
@@ -14,7 +14,7 @@ class DuckDBAdapter(WarehouseAdapter):
     """`duckdb:///absolute/path.duckdb` or `duckdb:///:memory:`."""
 
     name = "duckdb"
-    dialect: Dialect = DUCKDB
+    dialect = DUCKDB
 
     def __init__(self, path: str = ":memory:") -> None:
         import duckdb

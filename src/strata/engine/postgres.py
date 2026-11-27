@@ -6,7 +6,7 @@ from typing import Any, Self
 from urllib.parse import urlparse
 
 from strata.engine.base import WarehouseAdapter
-from strata.engine.dialect import POSTGRES, Dialect
+from strata.engine.dialect import POSTGRES
 from strata.errors import EngineError
 
 
@@ -14,7 +14,7 @@ class PostgresAdapter(WarehouseAdapter):
     """`postgresql://user:pass@host:5432/db` (also `postgres://`)."""
 
     name = "postgresql"
-    dialect: Dialect = POSTGRES
+    dialect = POSTGRES
 
     def __init__(self, dsn: str) -> None:
         import psycopg
@@ -29,17 +29,17 @@ class PostgresAdapter(WarehouseAdapter):
 
     def execute(self, sql: str, params: Sequence[Any] = ()) -> None:
         with self._conn.cursor() as cursor:
-            cursor.execute(sql, list(params))  # type: ignore[arg-type]
+            cursor.execute(sql, list(params))
 
     def executemany(self, sql: str, rows: Sequence[Sequence[Any]]) -> None:
         if not rows:
             return
         with self._conn.cursor() as cursor:
-            cursor.executemany(sql, [list(row) for row in rows])  # type: ignore[arg-type]
+            cursor.executemany(sql, [list(row) for row in rows])
 
     def query(self, sql: str, params: Sequence[Any] = ()) -> list[tuple[Any, ...]]:
         with self._conn.cursor() as cursor:
-            cursor.execute(sql, list(params))  # type: ignore[arg-type]
+            cursor.execute(sql, list(params))
             return list(cursor.fetchall())
 
     @contextmanager

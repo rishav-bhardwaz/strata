@@ -37,7 +37,7 @@ def _warehouse_url() -> str:
     import boto3
 
     value = boto3.client("secretsmanager").get_secret_value(SecretId=secret_id)["SecretString"]
-    url = json.loads(value)["url"] if value.lstrip().startswith("{") else value.strip()
+    url = str(json.loads(value)["url"]) if value.lstrip().startswith("{") else str(value).strip()
     _secret_cache[secret_id] = (time.monotonic(), url)
     return url
 
