@@ -30,7 +30,7 @@ def test_identifiers_are_quoted_safely():
 
 def test_only_nullable_columns_can_be_added():
     assert "ADD COLUMN" in DUCKDB.add_column("raw", "t", PhysicalColumn("x", T.INTEGER))
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="only nullable"):
         DUCKDB.add_column("raw", "t", PhysicalColumn("x", T.INTEGER, nullable=False))
 
 

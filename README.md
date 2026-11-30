@@ -68,11 +68,11 @@ from strata.sdk import KeyIndexReader, LandingSink, Producer, Publisher
 from strata.storage import open_storage
 
 storage = open_storage("s3://my-landing-bucket")
-known = KeyIndexReader(storage).load(JobPostingV1)      # skip work already done
+known = KeyIndexReader(storage).load(JobPostingV1)  # skip work already done
 
 publisher = Publisher(LandingSink(storage), Producer("trawl", "0.1.0"))
 report = publisher.publish(JobPostingV1, rows, partition={"run_id": run_id, "unit_id": unit_id})
-report.accepted, report.rejected, report.rejections     # bad rows never sink the batch
+report.accepted, report.rejected, report.rejections  # bad rows never sink the batch
 ```
 
 Install just the SDK with `pip install "strata[s3] @ git+https://github.com/rishav-bhardwaz/strata@v0.1.0"`.

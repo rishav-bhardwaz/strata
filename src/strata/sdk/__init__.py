@@ -5,7 +5,7 @@ from strata.sdk import LandingSink, Producer, Publisher, KeyIndexReader
 
 from strata.sdk.envelope import Batch, Producer
 from strata.sdk.keyindex import KeyIndex, KeyIndexReader
-from strata.sdk.publisher import PublishReport, Publisher, Rejection
+from strata.sdk.publisher import Publisher, PublishReport, Rejection
 from strata.sdk.sinks import CallbackSink, LandingSink, MemorySink, Sink
 
 __all__ = [

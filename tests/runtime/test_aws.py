@@ -23,7 +23,7 @@ def test_secret_is_cached_with_ttl(monkeypatch):
     calls = []
 
     class FakeSecrets:
-        def get_secret_value(self, SecretId):  # noqa: N803
+        def get_secret_value(self, SecretId):
             calls.append(SecretId)
             return {"SecretString": '{"url": "postgresql://u:p@h/db"}'}
 

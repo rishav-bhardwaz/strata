@@ -5,13 +5,14 @@ A contract is a pydantic model with a `spec`:
 ```python
 from strata.contracts import Contract, ContractSpec
 
+
 class InvoiceV1(Contract):
     spec = ContractSpec(
-        name="billing.invoice",        # <domain>.<entity>, snake_case
+        name="billing.invoice",  # <domain>.<entity>, snake_case
         version=1,
-        key=("invoice_id",),           # business key, never nullable
-        event_time="issued_at",        # optional; must be a timestamp
-        volatile=("fetched_at",),      # excluded from the record hash
+        key=("invoice_id",),  # business key, never nullable
+        event_time="issued_at",  # optional; must be a timestamp
+        volatile=("fetched_at",),  # excluded from the record hash
         owner="billing-sync",
         description="An issued invoice.",
     )

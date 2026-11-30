@@ -22,7 +22,8 @@ def test_contracts_list_and_show():
     listed = invoke("contracts", "list")
     assert "jobs.posting@v1" in listed.stdout
     shown = invoke("contracts", "show", "jobs.posting")
-    assert "job_key" in shown.stdout and "(key)" in shown.stdout
+    assert "job_key" in shown.stdout
+    assert "(key)" in shown.stdout
 
 
 @pytest.mark.parametrize(("dialect", "needle"), [("duckdb", "JSON"), ("postgres", "JSONB")])
@@ -54,7 +55,8 @@ def test_sync_end_to_end(tmp_path):
     assert result.exit_code == 0, result.stdout
     assert "1 loaded (2 rows)" in result.stdout
     assert "0 issues" in result.stdout
-    assert "jobs.posting@v1" in result.stdout and "2 keys" in result.stdout
+    assert "jobs.posting@v1" in result.stdout
+    assert "2 keys" in result.stdout
 
     again = invoke("load", **env)
     assert "0 loaded" in again.stdout

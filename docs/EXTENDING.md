@@ -41,9 +41,11 @@ class ClickHouseDialect(Dialect):
     types = {...}
     reported = {...}
 
+
 class ClickHouseAdapter(WarehouseAdapter):
     name = "clickhouse"
     dialect = ClickHouseDialect()
+
     @classmethod
     def from_url(cls, url): ...
     def execute(self, sql, params=()): ...

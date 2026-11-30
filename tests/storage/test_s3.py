@@ -9,22 +9,22 @@ from strata.storage.s3 import S3Storage
 class FakeS3:
     """Just enough of the boto3 S3 client surface."""
 
-    class exceptions:  # noqa: N801 - mirrors boto3
+    class exceptions:
         class NoSuchKey(Exception):
             pass
 
     def __init__(self):
         self.objects = {}
 
-    def put_object(self, Bucket, Key, Body):  # noqa: N803
+    def put_object(self, Bucket, Key, Body):
         self.objects[(Bucket, Key)] = Body
 
-    def get_object(self, Bucket, Key):  # noqa: N803
+    def get_object(self, Bucket, Key):
         if (Bucket, Key) not in self.objects:
             raise self.exceptions.NoSuchKey()
         return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
 
-    def list_objects_v2(self, Bucket, Prefix, MaxKeys=1000):  # noqa: N803
+    def list_objects_v2(self, Bucket, Prefix, MaxKeys=1000):
         keys = sorted(k for b, k in self.objects if b == Bucket and k.startswith(Prefix))
         return {"Contents": [{"Key": k} for k in keys[:MaxKeys]]}
 
@@ -32,7 +32,7 @@ class FakeS3:
         fake = self
 
         class Paginator:
-            def paginate(self, Bucket, Prefix):  # noqa: N803
+            def paginate(self, Bucket, Prefix):
                 yield fake.list_objects_v2(Bucket, Prefix)
 
         return Paginator()

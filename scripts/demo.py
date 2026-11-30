@@ -24,8 +24,19 @@ from strata.sdk import LandingSink, Producer, Publisher
 from strata.storage.local import LocalStorage
 
 COMPANIES = ["Acme Infra", "Larsen Build", "Tata Projects", "Shapoorji", "Godrej Works"]
-TITLES = ["Site Engineer", "Project Manager", "Quantity Surveyor", "Planning Engineer", "BIM Coordinator"]
-CITIES = ["Pune, Maharashtra", "Mumbai, Maharashtra", "Bengaluru, Karnataka", "Hyderabad, Telangana"]
+TITLES = [
+    "Site Engineer",
+    "Project Manager",
+    "Quantity Surveyor",
+    "Planning Engineer",
+    "BIM Coordinator",
+]
+CITIES = [
+    "Pune, Maharashtra",
+    "Mumbai, Maharashtra",
+    "Bengaluru, Karnataka",
+    "Hyderabad, Telangana",
+]
 SOURCES = {"linkedin": "board", "naukri": "board", "greenhouse": "ats"}
 
 
@@ -41,7 +52,9 @@ def main() -> None:
     args = parser.parse_args()
 
     rng = random.Random(args.seed)
-    publisher = Publisher(LandingSink(LocalStorage(args.landing.resolve())), Producer("demo", "0.1.0"))
+    publisher = Publisher(
+        LandingSink(LocalStorage(args.landing.resolve())), Producer("demo", "0.1.0")
+    )
     catalogue = [
         (title, company, city)
         for title in TITLES
@@ -65,32 +78,68 @@ def main() -> None:
                 ident = f"{title}|{company}|{city}"
                 job_key = key(source, ident)
                 if job_key in known:
-                    sightings.append({"job_key": job_key, "source": source, "run_id": run_id,
-                                      "unit_id": unit_id, "seen_at": at})
+                    sightings.append(
+                        {
+                            "job_key": job_key,
+                            "source": source,
+                            "run_id": run_id,
+                            "unit_id": unit_id,
+                            "seen_at": at,
+                        }
+                    )
                     continue
                 known.add(job_key)
                 low = rng.choice([4, 6, 8, 10]) * 100_000
-                postings.append({
-                    "job_key": job_key, "source": source, "source_family": family,
-                    "external_id": job_key[:10], "url": f"https://{source}.example/jobs/{job_key[:10]}",
-                    "title": title, "company": company, "locations": [city], "country": "IN",
-                    "employment_type": "full_time", "salary_min": low, "salary_max": low * 1.5,
-                    "salary_currency": "INR", "salary_period": "year",
-                    "description": None if family == "board" else f"{title} at {company}.",
-                    "skills": rng.sample(["autocad", "primavera", "revit", "excel", "sap"], 2),
-                    "scraped_at": at, "run_id": run_id, "unit_id": unit_id,
-                })
+                postings.append(
+                    {
+                        "job_key": job_key,
+                        "source": source,
+                        "source_family": family,
+                        "external_id": job_key[:10],
+                        "url": f"https://{source}.example/jobs/{job_key[:10]}",
+                        "title": title,
+                        "company": company,
+                        "locations": [city],
+                        "country": "IN",
+                        "employment_type": "full_time",
+                        "salary_min": low,
+                        "salary_max": low * 1.5,
+                        "salary_currency": "INR",
+                        "salary_period": "year",
+                        "description": None if family == "board" else f"{title} at {company}.",
+                        "skills": rng.sample(["autocad", "primavera", "revit", "excel", "sap"], 2),
+                        "scraped_at": at,
+                        "run_id": run_id,
+                        "unit_id": unit_id,
+                    }
+                )
             partition = {"run_id": run_id, "unit_id": unit_id}
             publisher.publish(JobPostingV1, postings, partition=partition)
             publisher.publish(JobSightingV1, sightings, partition=partition)
-            publisher.publish(UnitOutcomeV1, [{
-                "run_id": run_id, "unit_id": unit_id, "producer": "demo", "producer_version": "0.1.0",
-                "source": source, "kind": "search", "label": f"{source} demo search",
-                "status": "SUCCESS" if listed else "EMPTY", "pages_fetched": 2, "requests_made": 2,
-                "listings_found": len(listed), "listings_new": len(postings),
-                "listings_known": len(sightings), "started_at": at,
-                "finished_at": at + dt.timedelta(seconds=40), "duration_ms": 40_000,
-            }], partition=partition)
+            publisher.publish(
+                UnitOutcomeV1,
+                [
+                    {
+                        "run_id": run_id,
+                        "unit_id": unit_id,
+                        "producer": "demo",
+                        "producer_version": "0.1.0",
+                        "source": source,
+                        "kind": "search",
+                        "label": f"{source} demo search",
+                        "status": "SUCCESS" if listed else "EMPTY",
+                        "pages_fetched": 2,
+                        "requests_made": 2,
+                        "listings_found": len(listed),
+                        "listings_new": len(postings),
+                        "listings_known": len(sightings),
+                        "started_at": at,
+                        "finished_at": at + dt.timedelta(seconds=40),
+                        "duration_ms": 40_000,
+                    }
+                ],
+                partition=partition,
+            )
 
     print(f"{args.runs} runs, {len(known)} distinct listings -> {args.landing}")
 

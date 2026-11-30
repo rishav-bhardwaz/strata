@@ -72,5 +72,5 @@ def test_callback_sink_receives_batches():
 
 
 def test_limits_must_be_positive():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="positive"):
         Publisher(MemorySink(), PRODUCER, max_records=0)
