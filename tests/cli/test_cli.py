@@ -1,6 +1,7 @@
 import pytest
 from typer.testing import CliRunner
 
+import strata
 from strata.cli import app
 from strata.contracts.jobs import JobPostingV1
 from strata.sdk import LandingSink, Producer, Publisher
@@ -15,7 +16,7 @@ def invoke(*args, **env):
 
 
 def test_version():
-    assert invoke("--version").stdout.strip() == "0.1.0"
+    assert invoke("--version").stdout.strip() == strata.__version__
 
 
 def test_contracts_list_and_show():

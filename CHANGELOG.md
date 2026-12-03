@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Ship a `py.typed` marker so producers type-check against strata's contracts and SDK.
+
 ## 0.1.0
 
 First release.
