@@ -85,6 +85,13 @@ report.accepted, report.rejected, report.rejections  # bad rows never sink the b
 Install just the SDK with `pip install "strata[s3] @ git+https://github.com/rishav-bhardwaz/strata@v0.1.0"`.
 No DuckDB, Postgres driver or dbt comes along.
 
+## Not just jobs
+
+The jobs and ops contracts are just the domains that ship in the box. Any
+domain plugs in the same way: [`examples/food_delivery`](examples/food_delivery)
+adds restaurants, order lifecycles and rider GPS pings from its own package,
+with no change to strata, and `make demo` there runs it end to end.
+
 ## Layout
 
 ```
@@ -100,6 +107,7 @@ src/strata/
 transform/     dbt: staging -> intermediate -> marts, cross-engine macros
 infra/         Terraform: landing zone, warehouse-cycle Lambda, dev environment
 docs/          architecture, contracts, extending, operations, ADRs
+examples/      a non-jobs domain (food delivery) as an installable plugin
 ```
 
 ## Documentation

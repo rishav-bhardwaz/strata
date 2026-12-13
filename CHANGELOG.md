@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `examples/food_delivery`: a non-jobs domain (restaurants, order events,
+  rider pings) as a standalone contract plugin, with a simulation, queries and
+  a test that runs it end to end.
+
 ## 0.1.2
 
 - The loader creates the raw table of every registered contract before loading, so

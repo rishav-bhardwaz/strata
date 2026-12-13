@@ -29,6 +29,9 @@ CONTRACTS = (InvoiceV1,)
 `raw.billing__invoice_v1` on first load, and `strata contracts lock` adds it
 to the lock. Add staging models for it under `transform/models/staging/billing/`.
 
+For a complete, runnable domain package (three contracts, producers and
+queries) see [`examples/food_delivery`](../examples/food_delivery).
+
 ## A new engine
 
 Implement `strata.engine.base.WarehouseAdapter` (seven methods) and a

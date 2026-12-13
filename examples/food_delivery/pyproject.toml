@@ -1,0 +1,20 @@
+[project]
+name = "strata-example-food-delivery"
+version = "0.1.0"
+description = "Example: a food-delivery domain on strata, nothing to do with jobs."
+requires-python = ">=3.12"
+dependencies = ["strata[duckdb]"]
+
+# This is the whole integration: strata discovers these contracts like its own.
+[project.entry-points."strata.contracts"]
+food = "food_delivery.contracts:CONTRACTS"
+
+[tool.uv.sources]
+strata = { path = "../..", editable = true }
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/food_delivery"]
