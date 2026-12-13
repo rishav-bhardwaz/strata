@@ -22,4 +22,4 @@ models:
         tests: [unique, not_null]
       - name: posting_id
         tests:
-          - relationships: { to: ref('mart_jobs__postings'), field: posting_id }
+          - relationships: { arguments: { to: ref('mart_jobs__postings'), field: posting_id } }

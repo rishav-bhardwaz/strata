@@ -9,4 +9,5 @@ models:
       - name: health
         tests:
           - accepted_values:
-              values: ["healthy", "degraded", "volume_drop", "suspected_silent_block", "failing", "blocked"]
+              arguments:
+                values: ["healthy", "degraded", "volume_drop", "suspected_silent_block", "failing", "blocked"]

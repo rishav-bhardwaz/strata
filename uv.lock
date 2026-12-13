@@ -1642,7 +1642,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "boto3", marker = "extra == 's3'", specifier = ">=1.34" },
-    { name = "dbt-core", marker = "extra == 'dbt'", specifier = ">=1.9,<1.11" },
+    { name = "dbt-core", marker = "extra == 'dbt'", specifier = ">=1.10.5,<1.11" },
     { name = "dbt-duckdb", marker = "extra == 'dbt'", specifier = ">=1.9" },
     { name = "dbt-postgres", marker = "extra == 'dbt'", specifier = ">=1.9" },
     { name = "duckdb", marker = "extra == 'duckdb'", specifier = ">=1.1" },

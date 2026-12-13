@@ -8,7 +8,7 @@ models:
         tests: [unique, not_null]
       - name: source_family
         tests:
-          - accepted_values: { values: ["board", "ats", "web"] }
+          - accepted_values: { arguments: { values: ["board", "ats", "web"] } }
       - name: content_versions
         description: How many distinct contents this listing has had (volatile fields excluded).
         tests: [not_null]
@@ -28,4 +28,4 @@ models:
         tests: [unique, not_null]
       - name: status
         tests:
-          - accepted_values: { values: ["SUCCESS", "EMPTY", "PARTIAL", "BLOCKED", "FAILED"] }
+          - accepted_values: { arguments: { values: ["SUCCESS", "EMPTY", "PARTIAL", "BLOCKED", "FAILED"] } }
