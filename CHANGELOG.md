@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- The loader creates the raw table of every registered contract before loading, so
+  dbt builds on a brand-new warehouse whose first batches lack some contracts.
+- dbt generic tests use the `arguments:` property (dbt >= 1.10.5).
+
 ## 0.1.1
 
 - Ship a `py.typed` marker so producers type-check against strata's contracts and SDK.

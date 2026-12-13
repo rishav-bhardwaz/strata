@@ -131,3 +131,13 @@ def test_custom_contracts_work_end_to_end(warehouse):
     Publisher(sink, PRODUCER).publish(Ping, [{"id": "x"}], partition={})
     Loader(warehouse, registry=ContractRegistry([Ping])).load_batch(sink.batches[0])
     assert warehouse.scalar("SELECT id FROM raw.test__ping_v1") == "x"
+
+
+def test_every_registered_contract_has_a_table_before_its_first_batch(warehouse, tmp_path):
+    """dbt selects from every contract's raw table; a first run without sightings must not break it."""
+    from strata.contracts import default_registry
+    from strata.storage.local import LocalStorage
+
+    Loader(warehouse).load_storage(LocalStorage(tmp_path))  # nothing landed yet
+    for contract in default_registry():
+        assert warehouse.scalar(f"SELECT count(*) FROM raw.{contract.spec.table}") == 0

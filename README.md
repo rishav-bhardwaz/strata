@@ -60,6 +60,13 @@ uv run strata contracts ddl jobs.posting --dialect postgres
 uv run strata sync -w duckdb:///$PWD/warehouse.duckdb -l file://$PWD/.landing
 ```
 
+Load a real producer's output (for example a local trawl run) and build the marts:
+
+```bash
+make sync LANDING=file:///path/to/trawl/.landing    # load -> index -> reconcile
+make dbt                                            # staging -> intermediate -> marts
+```
+
 ## For producers
 
 ```python

@@ -8,4 +8,4 @@ Producers (for example `trawl`) import only `strata.contracts` and `strata.sdk`;
 everything below the SDK is the warehouse's own business.
 """
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

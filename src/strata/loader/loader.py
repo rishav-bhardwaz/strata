@@ -145,7 +145,18 @@ class Loader:
             batch.batch_id, batch.contract, LoadStatus.LOADED, len(rows), object_uri=object_uri
         )
 
+    def ensure_tables(self) -> None:
+        """Create (or evolve) the raw table of every registered contract.
+
+        Downstream models select from every contract's table; a contract that has
+        not received its first batch yet must still exist - empty - or the
+        transform layer fails on a brand-new warehouse.
+        """
+        for contract in self.registry:
+            self._ensure_table(contract)
+
     def load_storage(self, storage: Storage, prefix: str = "landing/") -> LoadReport:
+        self.ensure_tables()
         report = LoadReport()
         seen = self.receipts.known_object_uris()
         for key in storage.list(prefix):
