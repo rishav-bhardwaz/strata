@@ -23,7 +23,7 @@ jobs:
       STRATA_TEST_POSTGRES_URL: postgresql://strata:strata@localhost:5432/strata
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
@@ -55,7 +55,7 @@ jobs:
       STRATA_PG_PASSWORD: strata
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
